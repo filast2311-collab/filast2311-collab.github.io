@@ -41,12 +41,23 @@ html.v3 { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 .v3 body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(env(safe-area-inset-top, 0px) + 6px); z-index: 10; background: var(--bg); }
 .v3 .head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
 .v3 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; }
+/* В4 — шапка закріплена (position: fixed) разом із суцільною смугою під годинником, текст під нею */
+html.v4 { padding-top: env(safe-area-inset-top, 0px); }
+.v4 body { padding-top: 64px; padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+.v4 .head { position: fixed; left: 0; right: 0; top: 0; z-index: 10; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.v4 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; }
+/* В5 — як зараз, але суцільна смуга вгорі вища (годинник + 28 px), а шапка нижче неї: напис виходить із зони розмиття */
+html.v5 { padding-top: env(safe-area-inset-top, 0px); }
+.v5 body { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+.v5 body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(env(safe-area-inset-top, 0px) + 28px); z-index: 10; background: var(--bg); }
+.v5 .head { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 28px); z-index: 11; }
+.v5 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; }
 </style>
 </head>
 <body>
 <div class="mid">
   <div class="head"><button class="x" onclick="location.href='./'">✕</button><b>Перевірка екрана · <span id="vn"></span></b></div>
-  <div class="vars"><a href="?v=1" data-v="1">Варіант 1</a><a href="?v=2" data-v="2">Варіант 2</a><a href="?v=3" data-v="3">Варіант 3</a><a href="./">До застосунку</a></div>
+  <div class="vars"><a href="?v=1" data-v="1">Варіант 1</a><a href="?v=2" data-v="2">Варіант 2</a><a href="?v=3" data-v="3">Варіант 3</a><a href="?v=4" data-v="4">Варіант 4</a><a href="?v=5" data-v="5">Варіант 5</a><a href="./">До застосунку</a></div>
   <div class="txt">
     <p><b>Що зробити:</b> прокрути цей текст вниз і вгору. Подивись: 1) чи розмиваються букви під годинником угорі; 2) чи нижня панель стоїть на самому дні екрана, без смуги під нею. Потім перемкни варіант і повтори. Напиши, який варіант чистий.</p>
     <div class="nums" id="nums"></div>
