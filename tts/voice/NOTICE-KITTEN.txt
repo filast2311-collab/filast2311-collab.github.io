@@ -1,0 +1,2 @@
+Kitten TTS 2 Nano, voice Grace. KittenML, Apache License 2.0 (see LICENSE). https://huggingface.co/KittenML/kitten-tts-2-nano
+Only the voice vectors of Grace were extracted from voices_en.npz.

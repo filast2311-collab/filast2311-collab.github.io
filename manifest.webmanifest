@@ -1,15 +1,15 @@
 {
-  "name": "Krokly",
-  "short_name": "Krokly",
-  "description": "Щоденний тренажер англійської: 5 фраз на день, Читанка, словник і тест рівня.",
+  "name": "Yesna",
+  "short_name": "Yesna",
+  "description": "Англійська українською, з нуля й далі: слова, граматика, тексти й розмова.",
   "lang": "uk",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#141B2E",
-  "theme_color": "#141B2E",
+  "background_color": "#3B1820",
+  "theme_color": "#3B1820",
   "icons": [
     {
       "src": "icons/icon-192.png",
