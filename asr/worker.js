@@ -228,7 +228,7 @@ self.onmessage = async ({ data }) => {
         const out = await P(pcm, { max_new_tokens: 96 });
         r = { text: String((out && out.text) || "").trim(), fallback: String((e && e.message) || e).slice(0, 200) };
       }
-    } else { self.postMessage({ id, ready: true }); return; }
+    } else { if (data.warm) try { await hushEnc(P); } catch (e) {} self.postMessage({ id, ready: true }); return; } // warm: перший прохід наперед, щоб перша фраза не чекала
     self.postMessage(Object.assign({ id, ms: Math.round(performance.now() - t0), threads: wasm.numThreads }, r));
   } catch (e) {
     self.postMessage({ id, error: String((e && e.message) || e) });
